@@ -1,0 +1,36 @@
+name: check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: gallery
+      - uses: actions/checkout@v4
+        with:
+          repository: nullentropy/switchboard
+          path: switchboard
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: switchboard/go.mod
+      - name: Check every file and build index.json
+        working-directory: switchboard
+        run: go run . -gallery "$GITHUB_WORKSPACE/gallery"
+      - name: Commit index.json
+        if: github.event_name == 'push'
+        working-directory: gallery
+        run: |
+          git diff --quiet index.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "rebuild index.json" index.json
+          git push
