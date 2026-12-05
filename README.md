@@ -4,7 +4,7 @@ This is where people share themes and busy animations for [Switchboard](https://
 
 ## Installing
 
-Open Settings in Switchboard and go to the Appearance tab for themes or the Animations tab for animations. Scroll down to Gallery. You can click a theme to try it on your window first. When you find one you like, press Get.
+Open Settings in Switchboard and go to the Appearance tab for themes or the Animations tab for animations. Scroll down to Gallery. You can click a theme to try it on your window first. When you find one you like, press Install.
 
 ## Sharing yours
 
