@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switchboard gallery: themes and animations</title>
+<meta name="description" content="Themes and busy animations for Switchboard, made by the people who use it.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script src="gallery.js" defer></script>
+</head>
+<body>
+<header>
+  <img src="icon.svg" alt="" width="40" height="40">
+  <h1>Switchboard gallery</h1>
+  <nav>
+    <a href="https://nullentropy.github.io/switchboard/">Switchboard</a>
+    <a href="https://github.com/nullentropy/switchboard-gallery">GitHub</a>
+  </nav>
+</header>
+
+<main>
+<section class="intro">
+  <h2>Themes and animations for Switchboard</h2>
+  <p class="lead">These were made by people who use Switchboard and wanted to share them.</p>
+  <p>To install one, open Settings in Switchboard, go to Appearance for themes or Animations for animations, and use the Gallery section. You can also download the file here and drop it on the Settings window.</p>
+  <p>If you made one you'd like to add, the <a href="https://github.com/nullentropy/switchboard-gallery#readme">README</a> explains how to send it in.</p>
+</section>
+
+<section id="themes">
+  <h2>Themes <span class="count" data-count="themes"></span></h2>
+  <div class="grid themes" data-list="themes"><p class="status">Loading the gallery.</p></div>
+</section>
+
+<section id="animations">
+  <h2>Animations <span class="count" data-count="animations"></span></h2>
+  <p>Switchboard plays one of these beside a session while it works. They're shown here in the default Graphite colors and take on your theme's colors in the app.</p>
+  <div class="grid animations" data-list="animations"><p class="status">Loading the gallery.</p></div>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,245 @@
+/* Colour tokens copied from the Graphite theme, as in the Switchboard docs site. */
+:root {
+  --bg: #111317;
+  --ink: #e6e8ec;
+  --inkDim: #a0a6b1;
+  --inkFaint: #6c7380;
+  --panel: #1a1d23;
+  --panelAlt: #16191e;
+  --panelInset: #0e1013;
+  --edge: #2b3039;
+  --edgeSoft: #242830;
+  --control: #232730;
+  --controlEdge: #363c48;
+  --accent: #5b8cff;
+
+  --radiusCard: 12px;
+  --radiusPanel: 8px;
+  --radiusButton: 7px;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/Inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 64rem;
+  padding: 0 1.25rem;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--edgeSoft);
+}
+
+header img { width: 32px; height: 32px; }
+header h1 { margin: 0; font-size: 1.125rem; font-weight: 650; letter-spacing: -0.01em; }
+header nav { margin-left: auto; display: flex; gap: 0.5rem; }
+
+header nav a {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--edgeSoft);
+  border-radius: var(--radiusButton);
+  background: var(--panelAlt);
+  color: var(--inkDim);
+  font-size: 0.875rem;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+header nav a:hover { color: var(--ink); border-color: var(--controlEdge); }
+
+h2 {
+  font-size: 1.3rem;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  margin: 0 0 0.625rem;
+  color: var(--ink);
+}
+
+.count { color: var(--inkFaint); font-weight: 500; margin-left: 0.35rem; }
+
+section { padding: 2.5rem 0; border-top: 1px solid var(--edgeSoft); }
+section.intro { border-top: 0; padding-top: 3rem; }
+.intro h2 { font-size: 2.25rem; line-height: 1.15; letter-spacing: -0.025em; margin: 0 0 0.75rem; }
+
+.lead { font-size: 1.2rem; line-height: 1.5; color: var(--ink); }
+p { color: var(--inkDim); margin: 0 0 0.75rem; max-width: 46rem; }
+
+a { color: var(--accent); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+
+main { padding-bottom: 3rem; }
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.grid.themes { grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); }
+.grid.animations { grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr)); }
+.grid .status { grid-column: 1 / -1; }
+
+.card { display: flex; flex-direction: column; gap: 0.625rem; min-width: 0; }
+
+.byline { display: flex; align-items: center; gap: 0.75rem; padding: 0 2px; }
+.byline div { min-width: 0; flex: 1; }
+.byline .name, .byline .author { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.byline .name { color: var(--ink); font-size: 0.9375rem; font-weight: 550; line-height: 1.35; }
+.byline .author { color: var(--inkFaint); font-size: 0.8125rem; line-height: 1.35; }
+
+.download {
+  flex: none;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--controlEdge);
+  border-radius: var(--radiusButton);
+  background: var(--control);
+  color: var(--ink);
+  font-size: 0.8125rem;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.download:hover { filter: brightness(1.15); }
+
+/*
+ * themePreview in settings_view.go, at twice the app's size. --u is one app
+ * pixel; the token colors are set on each .theme-frame by gallery.js.
+ */
+.theme-frame {
+  --u: 2px;
+  padding: calc(3 * var(--u));
+  border: 1px solid var(--edge);
+  border-radius: calc(8 * var(--u));
+}
+
+.wall {
+  position: relative;
+  height: calc(70 * var(--u));
+  border-radius: calc(6 * var(--u));
+  background: var(--t-bg);
+  overflow: hidden;
+}
+
+.wall .bar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: calc(12 * var(--u));
+  background: var(--t-titlebar);
+}
+
+.wall .pill {
+  position: absolute;
+  right: calc(8 * var(--u));
+  top: calc(4 * var(--u));
+  width: calc(18 * var(--u));
+  height: calc(4 * var(--u));
+  border-radius: calc(2 * var(--u));
+  background: var(--t-accent);
+}
+
+.wall .tiles {
+  position: absolute;
+  inset: calc(20 * var(--u)) calc(8 * var(--u)) calc(8 * var(--u));
+  display: flex;
+  gap: calc(6 * var(--u));
+}
+
+.tile {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  background: var(--t-panel);
+  border: 1px solid var(--t-edgeSoft);
+  border-radius: calc(4 * var(--u));
+}
+
+.tile > span { position: absolute; display: block; }
+
+.tile .dot {
+  left: calc(7 * var(--u));
+  top: calc(8 * var(--u));
+  width: calc(6 * var(--u));
+  height: calc(6 * var(--u));
+  border-radius: 50%;
+}
+
+.tile .title {
+  left: calc(18 * var(--u));
+  right: calc(12 * var(--u));
+  top: calc(9 * var(--u));
+  height: calc(4 * var(--u));
+  border-radius: calc(2 * var(--u));
+  background: var(--t-ink);
+}
+
+.tile .line {
+  left: calc(7 * var(--u));
+  height: calc(3 * var(--u));
+  border-radius: calc(2 * var(--u));
+  background: var(--t-inkFaint);
+}
+
+.tile .line.a { right: 25%; top: calc(21 * var(--u)); }
+.tile .line.b { right: 45%; top: calc(29 * var(--u)); }
+
+.tile .strip {
+  left: calc(7 * var(--u));
+  right: calc(7 * var(--u));
+  top: calc(35 * var(--u));
+  height: calc(3 * var(--u));
+  display: flex;
+  gap: 1px;
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.tile .strip i { flex: 1; }
+
+.anim-frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 7rem;
+  background: var(--panelInset);
+  border: 1px solid var(--edgeSoft);
+  border-radius: var(--radiusPanel);
+}
+
+.anim-frame canvas {
+  display: block;
+  width: 192px;
+  height: 40px;
+  image-rendering: pixelated;
+}
+
+@media (max-width: 600px) {
+  body { padding: 0 1rem; }
+  .intro h2 { font-size: 1.75rem; }
+  .lead { font-size: 1.075rem; }
+  section { padding: 1.75rem 0; }
+  section.intro { padding-top: 2rem; }
+  header h1 { font-size: 1rem; }
+  header nav a { padding: 0.25rem 0.6rem; font-size: 0.8125rem; }
+}
